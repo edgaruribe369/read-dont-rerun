@@ -1,0 +1,138 @@
+# The first exam, step by step: python run.py ... in this order. Then: python analyze.py
+run.py write base --answers 2
+run.py write q8
+run.py read q8 base
+run.py read base q8
+run.py replay base q8
+run.py readforks base q8
+run.py write up --answers 2
+run.py read up base
+run.py read base up
+# 4 bits
+run.py write q4
+run.py read q4 base
+run.py read base q4
+# a training merged in 16 bits
+run.py write up16
+run.py read up16 up
+run.py read up up16
+# 3 bits
+run.py write q3
+run.py read q3 base
+run.py read base q3
+# third exam: nine more public trainings (own marks), first the reading
+run.py read t1 base
+run.py read t2 base
+run.py read t3 base
+run.py read t4 base
+run.py read t5 base
+run.py read t6 base
+run.py read t7 base
+run.py read t8 base
+run.py read t9 base
+# stored answers as drafts
+run.py replay base q4 --answers 1
+run.py replay base q4 --answers 2
+run.py readforks base q4
+run.py replay up up16 --answers 2
+run.py readforks up up16
+# four stored answers (halves, mark 7)
+run.py write base --answers 4
+run.py read q8 base --answers 4
+run.py read q4 base --answers 4
+run.py read up base --answers 4
+run.py read q3 base --answers 4
+run.py write up --answers 4
+run.py read up16 up --answers 4
+# third exam: new answers to compare with
+run.py write t1
+run.py read base t1
+run.py write t2
+run.py read base t2
+run.py write t3
+run.py read base t3
+run.py write t4
+run.py read base t4
+run.py write t5
+run.py read base t5
+run.py write t6
+run.py read base t6
+run.py write t7
+run.py read base t7
+run.py write t8
+run.py read base t8
+run.py write t9
+run.py read base t9
+# beside the marks: the same weights computed in 16 bits, as a server does ("another server"); temperature 0; long answers; one more draft
+run.py write b16
+run.py read b16 base
+run.py read base b16
+run.py replay base b16 --answers 2
+run.py readforks base b16
+run.py read b16 b16
+extra.py greedy base
+extra.py greedy q8
+extra.py greedy q4
+extra.py long write base
+extra.py long read q8 base
+extra.py long read up base
+extra.py long read q4 base
+extra.py greedy up
+extra.py greedy up16
+run.py replay base up --answers 1
+run.py replay base up --answers 2
+run.py readforks base up
+# one more public training that had been overlooked
+run.py read t10 base
+run.py write t10
+run.py read base t10
+# fourth exam: nothing to run, only python exam/few.py
+# fifth exam: the truth. Other dice, a folder of its own; then python exam/truth.py
+run.py write base --answers 40 --dice 8 --data exam/data_truth
+run.py write q8 --answers 40 --dice 8 --data exam/data_truth
+run.py read q8 base --dice 8 --data exam/data_truth
+run.py read base q8 --dice 8 --data exam/data_truth
+run.py write up --answers 10 --dice 8 --data exam/data_truth
+run.py read up base --dice 8 --data exam/data_truth
+run.py read base up --dice 8 --data exam/data_truth
+run.py write b16 --answers 10 --dice 8 --data exam/data_truth
+run.py read b16 base --dice 8 --data exam/data_truth
+run.py read base b16 --dice 8 --data exam/data_truth
+# sixth exam: two files that people load, two prompts; needs the library ggml-base of llama.cpp and 190 MB of the official 4-bit file
+formats.py fetch
+run.py write k4
+run.py read k4 base
+run.py read base k4
+extra.py greedy k4
+run.py write awq
+run.py read awq base
+run.py read base awq
+extra.py greedy awq
+run.py write s1
+run.py read s1 base
+run.py read base s1
+extra.py greedy s1
+run.py write s2
+run.py read s2 base
+run.py read base s2
+extra.py greedy s2
+# second exam: 500 questions of GSM8K (put the test set, gsm8k_test.jsonl, next to the programs); then python exam/analyze.py --set gsm8k --tasks 500 --data exam/data_gsm
+run.py write base --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py write q8 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py read q8 base --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py read base q8 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py replay base q8 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py readforks base q8 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py write up --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py write up16 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py read up16 up --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py read up up16 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py replay up up16 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py readforks up up16 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py read up base --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py read base up --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py write q4 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py read q4 base --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py read base q4 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py replay base q4 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm
+run.py readforks base q4 --set gsm8k --tasks 500 --cap 320 --answers 2 --base Qwen--Qwen2.5-1.5B-Instruct --adapter mariklolik228--grpo-baseline-qwen2.5-1.5b-lora --data exam/data_gsm

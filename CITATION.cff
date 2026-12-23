@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it as below."
+type: software
+title: "read-dont-rerun: testing a changed language model on answers you already have"
+abstract: "Did a language model get worse after it was compressed, trained a little more, merged or moved to another server? The new version reads graded answers that the old version once wrote. An answer that it finds 5% less likely counts 5% less. Texts that only the new version writes count as failures for a low end and as passes for a high end, and the truth lies between. If this range is too wide, new answers for a random share of the tasks enter the same formula, and the program says beforehand how wide the range will be at most. It also holds a test that may be watched after every task."
+authors:
+  - family-names: Uribe
+    given-names: Edgar
+repository-code: "https://github.com/edgaruribe369/read-dont-rerun"
+url: "https://github.com/edgaruribe369/read-dont-rerun"
+license: Apache-2.0
+date-released: 2026-12-23
+keywords:
+  - "large language models"
+  - "evaluation"
+  - "quantization"
+  - "importance sampling"
+  - "off-policy evaluation"
+  - "non-inferiority"
